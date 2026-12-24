@@ -1,4 +1,4 @@
-import { WORLD, DISTRICTS, LANDMARKS, ROADS, BUILDINGS, NPCS, QUESTS, isWater, districtAt, nearestRoadDist } from './world.js';
+import { WORLD, DISTRICTS, LANDMARKS, ROADS, BUILDINGS, NPCS, QUESTS, isWater, districtAt, nearestRoadDist, buildScenery } from './world.js';
 import { createRng } from './rng.js';
 import { sfx } from './audio.js';
 import { phaseTint } from './art.js';
@@ -20,7 +20,7 @@ export function createGame(seed = 7) {
         mode: 'title', // title | play | map | pause | win
         player: {
             x: 1560,
-            y: 1860,
+            y: 1720,
             vx: 0,
             vy: 0,
             dir: 1,
@@ -45,7 +45,7 @@ export function createGame(seed = 7) {
             angle: -Math.PI / 2
         },
         npcs,
-        scenery: null, // built in update or init
+        scenery: buildScenery(seed),
         questIndex: 0,
         progress: 0,
         coins: 12,
