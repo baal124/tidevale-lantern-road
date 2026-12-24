@@ -130,9 +130,12 @@ export function drawCharacter(ctx, x, y, opts = {}) {
     ctx.restore();
 }
 
-export function drawScooter(ctx, x, y, angle, riderColour) {
+export function drawScooter(ctx, x, y, angle, riderColour, playerOpts = {}) {
     ctx.save();
     ctx.translate(x, y);
+
+    // 1. Draw vehicle first (rotated)
+    ctx.save();
     ctx.rotate(angle);
 
     // Shadow
@@ -170,15 +173,20 @@ export function drawScooter(ctx, x, y, angle, riderColour) {
     ctx.fillStyle = '#ffb703';
     ctx.beginPath(); ctx.arc(18, -18, 5, 0, Math.PI*2); ctx.fill();
 
-    // Rider Seated
-    drawCharacter(ctx, -2, -6, { colour: riderColour, hat: 'cap', scale: 1.1, lantern: false });
+    ctx.restore();
+
+    // 2. Draw rider character seated above vehicle at readable size, upright (not rotated sideways)
+    drawCharacter(ctx, 0, -8, { colour: riderColour, hat: playerOpts.hat || 'cap', scale: 1.3, lantern: false, dir: playerOpts.dir || 1 });
 
     ctx.restore();
 }
 
-export function drawBoat(ctx, x, y, angle) {
+export function drawBoat(ctx, x, y, angle, playerOpts = {}) {
     ctx.save();
     ctx.translate(x, y);
+
+    // 1. Draw vehicle first (rotated)
+    ctx.save();
     ctx.rotate(angle);
 
     // Wake / Shadow
@@ -218,6 +226,11 @@ export function drawBoat(ctx, x, y, angle) {
     // Bow Lantern
     ctx.fillStyle = '#ffd700';
     ctx.beginPath(); ctx.arc(45, 0, 4, 0, Math.PI*2); ctx.fill();
+
+    ctx.restore();
+
+    // 2. Draw rider character seated above vehicle at readable size, upright (not rotated sideways)
+    drawCharacter(ctx, -5, -6, { colour: playerOpts.colour || '#20b2aa', hat: playerOpts.hat || 'cap', scale: 1.3, lantern: false, dir: playerOpts.dir || 1 });
 
     ctx.restore();
 }
@@ -523,13 +536,17 @@ export function drawScene(ctx, g, cam) {
         ctx.lineTo(b.x + b.w/2, b.y - 55); ctx.closePath();
         ctx.fill(); ctx.stroke();
 
-        // Sign board with bold label
+        // Sign board with bold label (fitted to text width + 16px, height 20, font bold 13, attached at building front)
+        ctx.font = 'bold 13px monospace';
+        const btw = ctx.measureText(b.label).width;
+        const bsw = btw + 16;
+        const bsh = 20;
         ctx.fillStyle = '#ffb703';
         ctx.strokeStyle = '#222'; ctx.lineWidth = 2;
-        ctx.fillRect(b.x + b.w/2 - 50, b.y + 70, 100, 24);
-        ctx.strokeRect(b.x + b.w/2 - 50, b.y + 70, 100, 24);
-        ctx.fillStyle = '#2c1810'; ctx.font = 'bold 13px monospace'; ctx.textAlign = 'center';
-        ctx.fillText(b.label, b.x + b.w/2, b.y + 87.5);
+        ctx.fillRect(b.x + b.w/2 - bsw/2, b.y + b.h - 18, bsw, bsh);
+        ctx.strokeRect(b.x + b.w/2 - bsw/2, b.y + b.h - 18, bsw, bsh);
+        ctx.fillStyle = '#2c1810'; ctx.textAlign = 'center';
+        ctx.fillText(b.label, b.x + b.w/2, b.y + b.h - 4.5);
     }}));
 
     // Stalls in market/world
@@ -541,9 +558,17 @@ export function drawScene(ctx, g, cam) {
         ctx.fillStyle = '#a0522d'; ctx.fillRect(s.x - 25, s.y - 15, 50, 25);
         ctx.fillStyle = '#e9c46a'; ctx.fillRect(s.x - 18, s.y - 10, 12, 12);
         ctx.fillStyle = '#2a9d8f'; ctx.fillRect(s.x + 6, s.y - 10, 12, 12);
-        // Label
-        ctx.fillStyle = '#2c1810'; ctx.font = 'bold 12px monospace'; ctx.textAlign = 'center';
-        ctx.fillText(s.label, s.x, s.y + 25);
+        // Sign board (fitted to text width + 16px, height 20, font bold 13, attached at stall front)
+        ctx.font = 'bold 13px monospace';
+        const stw = ctx.measureText(s.label).width;
+        const ssw = stw + 16;
+        const ssh = 20;
+        ctx.fillStyle = '#ffb703';
+        ctx.strokeStyle = '#222'; ctx.lineWidth = 2;
+        ctx.fillRect(s.x - ssw/2, s.y - 6, ssw, ssh);
+        ctx.strokeRect(s.x - ssw/2, s.y - 6, ssw, ssh);
+        ctx.fillStyle = '#2c1810'; ctx.textAlign = 'center';
+        ctx.fillText(s.label, s.x, s.y + 7.5);
     }}));
 
     // Landmarks BIG and unmistakable
@@ -695,13 +720,13 @@ export function drawScene(ctx, g, cam) {
     // Player
     drawables.push({ y: g.player.y, draw: () => {
         if (g.player.vehicle === 'scooter') {
-            drawScooter(ctx, g.player.x, g.player.y, g.player.angle, g.player.colour);
+            drawScooter(ctx, g.player.x, g.player.y, g.player.angle, g.player.colour, g.player);
             // Speed lines
             ctx.strokeStyle = 'rgba(255,255,255,0.4)'; ctx.lineWidth = 2;
             ctx.beginPath(); ctx.moveTo(g.player.x - 35, g.player.y - 10); ctx.lineTo(g.player.x - 55, g.player.y - 15); ctx.stroke();
             ctx.beginPath(); ctx.moveTo(g.player.x - 35, g.player.y + 10); ctx.lineTo(g.player.x - 55, g.player.y + 15); ctx.stroke();
         } else if (g.player.vehicle === 'boat') {
-            drawBoat(ctx, g.player.x, g.player.y, g.player.angle);
+            drawBoat(ctx, g.player.x, g.player.y, g.player.angle, g.player);
             // Wake foam
             ctx.fillStyle = 'rgba(255,255,255,0.6)';
             ctx.beginPath(); ctx.arc(g.player.x - 45, g.player.y, 8 + Math.sin(g.t*10)*3, 0, Math.PI*2); ctx.fill();

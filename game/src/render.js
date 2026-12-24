@@ -135,7 +135,7 @@ export function drawGame(ctx, g) {
     ctx.fill(); ctx.stroke();
 
     ctx.fillStyle = '#2c1810';
-    ctx.font = 'bold 15px monospace';
+    ctx.font = 'bold 13px monospace';
     ctx.textAlign = 'left';
     if (q) {
         ctx.fillText(`TASK ${q.id}/6 — ${q.title}`, 40, 50);
@@ -190,8 +190,8 @@ export function drawGame(ctx, g) {
         y: mmY + 24 + y * scaleY
     });
 
-    // Island on minimap
-    ctx.fillStyle = '#38a3a5';
+    // Island on minimap (Spring Green)
+    ctx.fillStyle = '#52b788';
     ctx.beginPath();
     for (let a = 0; a <= Math.PI * 2; a += 0.2) {
         const r = 1 + 0.05 * Math.sin(8 * a);
@@ -199,6 +199,24 @@ export function drawGame(ctx, g) {
         if (a === 0) ctx.moveTo(pt.x, pt.y); else ctx.lineTo(pt.x, pt.y);
     }
     ctx.fill();
+
+    // Lake on minimap
+    ctx.fillStyle = '#1d3557';
+    ctx.beginPath();
+    const mlpt = toMm(640, 1220);
+    ctx.ellipse(mlpt.x, mlpt.y, 300 * scaleX, 210 * scaleY, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // River on minimap
+    ctx.strokeStyle = '#1d3557';
+    ctx.lineWidth = 2;
+    const riverPts = [[820, 1300], [1420, 1480], [1560, 1900]];
+    ctx.beginPath();
+    riverPts.forEach((p, i) => {
+        const pt = toMm(p[0], p[1]);
+        if (i === 0) ctx.moveTo(pt.x, pt.y); else ctx.lineTo(pt.x, pt.y);
+    });
+    ctx.stroke();
 
     // Roads on minimap
     ctx.strokeStyle = '#dda15e';
@@ -359,23 +377,23 @@ export function drawGame(ctx, g) {
         ctx.fillText('E ▸ Next', 1030, 592);
     }
 
-    // Banner (Repositioned to y≈150 centre so it does NOT overlap the task panel)
+    // Banner (Very top centre y 14, height 64, width 470, centred x 640)
     if (g.banner) {
         ctx.fillStyle = 'rgba(44, 24, 16, 0.94)';
         ctx.strokeStyle = '#ffd700';
         ctx.lineWidth = 3;
         ctx.beginPath();
-        ctx.roundRect(340, 140, 600, 70, 12);
+        ctx.roundRect(640 - 235, 14, 470, 64, 12);
         ctx.fill(); ctx.stroke();
 
         ctx.fillStyle = '#ffd700';
-        ctx.font = 'bold 22px monospace';
+        ctx.font = 'bold 26px monospace';
         ctx.textAlign = 'center';
-        ctx.fillText(g.banner.text, 640, 168);
+        ctx.fillText(g.banner.text, 640, 42);
 
-        ctx.font = '15px monospace';
+        ctx.font = '16px monospace';
         ctx.fillStyle = '#fff6e0';
-        ctx.fillText(g.banner.sub, 640, 194);
+        ctx.fillText(g.banner.sub, 640, 66);
     }
 
     // Full Map Overlay when mode 'map'
@@ -417,8 +435,8 @@ export function drawGame(ctx, g) {
             y: my + y * mScaleY
         });
 
-        // Island
-        ctx.fillStyle = '#38a3a5';
+        // Island (Spring Green)
+        ctx.fillStyle = '#52b788';
         ctx.beginPath();
         for (let a = 0; a <= Math.PI * 2; a += 0.1) {
             const r = 1 + 0.05 * Math.sin(8 * a);
@@ -426,6 +444,23 @@ export function drawGame(ctx, g) {
             if (a === 0) ctx.moveTo(pt.x, pt.y); else ctx.lineTo(pt.x, pt.y);
         }
         ctx.fill();
+
+        // Lake & River on full map
+        ctx.fillStyle = '#1d3557';
+        ctx.beginPath();
+        const flpt = toFullMap(640, 1220);
+        ctx.ellipse(flpt.x, flpt.y, 300 * mScaleX, 210 * mScaleY, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.strokeStyle = '#1d3557';
+        ctx.lineWidth = 3;
+        const riverPts = [[820, 1300], [1420, 1480], [1560, 1900]];
+        ctx.beginPath();
+        riverPts.forEach((p, i) => {
+            const pt = toFullMap(p[0], p[1]);
+            if (i === 0) ctx.moveTo(pt.x, pt.y); else ctx.lineTo(pt.x, pt.y);
+        });
+        ctx.stroke();
 
         // Roads
         ctx.strokeStyle = '#dda15e';
@@ -438,10 +473,6 @@ export function drawGame(ctx, g) {
             });
             ctx.stroke();
         }
-
-        // Lake & River
-        ctx.fillStyle = '#1d3557';
-        ctx.beginPath(); const lpt = toFullMap(640, 1220); ctx.arc(lpt.x, lpt.y, 300 * mScaleX, 0, Math.PI*2); ctx.fill();
 
         // District tint circles smaller + translucent so labels sit ON TOP with dark outline and never crossed out
         DISTRICTS.forEach(d => {

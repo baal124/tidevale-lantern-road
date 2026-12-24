@@ -28,40 +28,41 @@ export function applyShot(g, name) {
     g.mode = 'play';
 
     if (name === 'market') {
-        g.questIndex = 2;
+        g.questIndex = 1; // Quest 2: deliver oil to Sella
         g.progress = 0;
-        g.coins = 42;
-        g.timeMin = 17 * 60 + 50; // Golden hour
+        g.coins = 34;
+        g.timeMin = 17 * 60 + 30; // Golden hour
         g.weather = 'sunny';
         g.district = 'Market Square';
-        g.player.vehicle = 'scooter';
-        g.player.x = 1600;
-        g.player.y = 1300;
-        g.player.angle = -Math.PI / 2; // Heading north towards fountain/clocktower/Sella
-        g.scooter.x = 1600;
-        g.scooter.y = 1300;
-        g.scooter.angle = -Math.PI / 2;
+        g.player.vehicle = 'foot';
+        g.player.x = 1560;
+        g.player.y = 1340;
+        g.player.angle = -Math.PI / 2; // Facing north
+        g.scooter.x = 1650;
+        g.scooter.y = 1360;
+        g.scooter.angle = 0;
+        g.scooter.parked = true;
         g.questNpcId = 'sella';
         g.banner = {
             text: 'Market Square',
-            sub: 'Stalls, fountain, clock tower & Sella',
+            sub: 'Fountain, stalls, clock tower & Sella',
             until: 9999
         };
-        g.prompt = 'F — Step off the scooter';
+        g.prompt = 'F — Ride the scooter';
         g.dialogue = null;
         g.waypoint = null;
     } else if (name === 'harbor') {
-        g.questIndex = 1;
+        g.questIndex = 0; // Quest 1: The Lantern Oil
         g.progress = 0;
         g.coins = 20;
         g.timeMin = 9 * 60 + 20; // Morning
         g.weather = 'sunny';
         g.district = 'Harbor Town';
         g.player.vehicle = 'boat';
-        g.player.x = 1900;
-        g.player.y = 1960; // Open water near harbor & lighthouse
-        g.boat.x = 1900;
-        g.boat.y = 1960;
+        g.player.x = 1980;
+        g.player.y = 1920; // Open water
+        g.boat.x = 1980;
+        g.boat.y = 1920;
         g.boat.angle = -Math.PI / 4;
         g.questNpcId = 'bram';
         g.banner = {
@@ -69,26 +70,19 @@ export function applyShot(g, name) {
             sub: 'Dock, fishing boats and the lighthouse',
             until: 9999
         };
-        g.prompt = '';
-        const bram = NPCS.find(n => n.id === 'bram');
-        g.dialogue = {
-            npcId: bram.id,
-            name: bram.name,
-            role: bram.role,
-            lines: bram.lines,
-            line: 0
-        };
+        g.prompt = 'F — Step ashore at the dock';
+        g.dialogue = null; // NO dialogue open
         g.waypoint = null;
     } else if (name === 'highlands') {
-        g.questIndex = 4;
+        g.questIndex = 3; // Quest 4: Three Wind Gears
         g.progress = 2; // 2/3 gears collected
         g.coins = 35;
-        g.timeMin = 18 * 60 + 40; // Dusk
+        g.timeMin = 19 * 60; // Dusk
         g.weather = 'sunny';
         g.district = 'Pine Highlands';
         g.player.vehicle = 'foot';
-        g.player.x = 700;
-        g.player.y = 560;
+        g.player.x = 760;
+        g.player.y = 620;
         g.questNpcId = 'wren';
         g.banner = {
             text: 'Pine Highlands',
@@ -100,7 +94,7 @@ export function applyShot(g, name) {
         g.waypoint = null;
     } else if (name === 'map') {
         g.mode = 'map';
-        g.questIndex = 3;
+        g.questIndex = 2; // Quest 3: Five Sunberries
         g.progress = 3; // 3/5 berries collected
         g.coins = 50;
         g.timeMin = 12 * 60; // Midday
@@ -122,8 +116,8 @@ export function applyShot(g, name) {
 
     // For highlands shot, ensure one untaken gear is placed ~90px from player and clearly visible
     if (name === 'highlands' && g.scenery && g.scenery.gears && g.scenery.gears.length > 0) {
-        g.scenery.gears[0].x = 790;
-        g.scenery.gears[0].y = 560;
+        g.scenery.gears[0].x = g.player.x + 90;
+        g.scenery.gears[0].y = g.player.y;
         g.scenery.gears[0].taken = false;
     }
 
@@ -133,4 +127,3 @@ export function applyShot(g, name) {
 
     return true;
 }
-
