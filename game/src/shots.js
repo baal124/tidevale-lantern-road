@@ -77,12 +77,12 @@ export function applyShot(g, name) {
         g.questIndex = 3; // Quest 4: Three Wind Gears
         g.progress = 2; // 2/3 gears collected
         g.coins = 35;
-        g.timeMin = 19 * 60; // Dusk
+        g.timeMin = 17 * 60 + 40; // Golden hour 17:40
         g.weather = 'sunny';
         g.district = 'Pine Highlands';
         g.player.vehicle = 'foot';
-        g.player.x = 760;
-        g.player.y = 620;
+        g.player.x = 690;
+        g.player.y = 560;
         g.questNpcId = 'wren';
         g.banner = {
             text: 'Pine Highlands',

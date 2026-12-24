@@ -1,5 +1,11 @@
 # TIDEVALE — The Lantern Road
 
+![make.fun](https://make.fun/badge/best-open-world-game-20261224-0000.svg)
+![rank](https://make.fun/badge/best-open-world-game-20261224-0000/baal124/tidevale-lantern-road/rank.svg)
+![reward](https://make.fun/badge/best-open-world-game-20261224-0000/baal124/tidevale-lantern-road/reward.svg)
+
+Entered in [make.fun — Make the best open world game](https://make.fun/bounty/best-open-world-game-20261224-0000).
+
 Tidevale is an open world coastal journey of discovery, navigation, and light. Explore six distinct districts—from the bustling Harbor Town and colorful Market Square to the breezy Pine Highlands, Sunberry Farm, Crystal Ruins, and Willow Lake. Master the roads on your scooter, sail the azure waters by boat, and complete the six-part journey to light the Great Lantern for the grand festival.
 
 ## How to Play
