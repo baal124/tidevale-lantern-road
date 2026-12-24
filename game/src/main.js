@@ -5,9 +5,9 @@ import { ensureAudio, toggleMute, sfx } from './audio.js';
 import { WORLD } from './world.js';
 
 window.addEventListener('DOMContentLoaded', () => {
-    const canvas = document.getElementById('gameCanvas');
+    const canvas = document.getElementById('game');
     if (!canvas) {
-        console.error('Canvas #gameCanvas not found');
+        console.error('Canvas #game not found');
         return;
     }
     const ctx = canvas.getContext('2d');

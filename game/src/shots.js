@@ -1,5 +1,6 @@
-import { NPCS, QUESTS } from './world.js';
+import { NPCS, QUESTS, buildScenery } from './world.js';
 import { phaseTint } from './art.js';
+import { updateObjective } from './game.js';
 
 export function applyShot(g, name) {
     g.frozen = true;
@@ -109,14 +110,10 @@ export function applyShot(g, name) {
         return false;
     }
 
+    g.scenery = buildScenery(g.seed);
     const tint = phaseTint(g.timeMin);
     g.lampGlow = tint.lampGlow;
-
-    // Set quest target
-    const q = QUESTS[g.questIndex];
-    if (q) {
-        g.objective = q.target;
-    }
+    updateObjective(g);
 
     return true;
 }

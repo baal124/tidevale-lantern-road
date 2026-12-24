@@ -56,7 +56,7 @@ export function createGame(seed = 7) {
         dialogue: null, // {name, role, lines, line}
         banner: null, // {text, sub, until}
         district: 'Harbor Town',
-        objective: null,
+        objective: QUESTS[0].target,
         questNpcId: 'bram',
         waypoint: null,
         lampGlow: 0,
@@ -96,18 +96,21 @@ export function pressInteract(g) {
             g.dialogue = null;
             // Check quest completion on dialogue close with quest NPC
             const q = currentQuest(g);
-            if (q && q.kind === 'talk' && g.questNpcId === endedNpcId) {
+            if (q && (q.kind === 'talk' || q.kind === 'repair') && g.questNpcId === endedNpcId) {
                 completeQuest(g);
             }
         }
         return;
     }
 
-    // Check Windmill repair
+    // Check Windmill repair / Wren
     const q = currentQuest(g);
-    if (q && q.kind === 'talk' && q.id === 5 && !g.windmillFixed) {
+    if (q && (q.kind === 'repair' || q.id === 5) && !g.windmillFixed) {
         const wm = LANDMARKS.find(l => l.kind === 'windmill');
-        if (wm && Math.hypot(g.player.x - wm.x, g.player.y - wm.y) < 70) {
+        const wren = g.npcs.find(n => n.id === 'wren');
+        const nearWm = wm && Math.hypot(g.player.x - wm.x, g.player.y - wm.y) < 70;
+        const nearWren = wren && Math.hypot(g.player.x - wren.x, g.player.y - wren.y) < 65;
+        if (nearWm || nearWren) {
             g.windmillFixed = true;
             sfx('quest');
             completeQuest(g);
@@ -116,9 +119,9 @@ export function pressInteract(g) {
     }
 
     // Check Lighthouse light
-    if (q && q.id === 6) {
+    if (q && (q.kind === 'light' || q.id === 6)) {
         const lh = LANDMARKS.find(l => l.kind === 'lighthouse');
-        if (lh && Math.hypot(g.player.x - lh.x, g.player.y - lh.y) < 80) {
+        if (lh && Math.hypot(g.player.x - lh.x, g.player.y - lh.y) < 110) {
             g.lighthouseLit = true;
             g.lanternsLit = 6;
             sfx('win');
@@ -133,9 +136,6 @@ export function pressInteract(g) {
             g.stats.talks++;
             sfx('talk');
             g.dialogue = { npcId: n.id, name: n.name, role: n.role, lines: n.lines, line: 0 };
-            if (q && q.kind === 'talk' && g.questNpcId === n.id) {
-                // If it's delivery / talk quest, advancing dialogue will complete it on close
-            }
             return;
         }
     }
@@ -227,7 +227,7 @@ function completeQuest(g) {
     sfx('quest');
 }
 
-function updateObjective(g) {
+export function updateObjective(g) {
     const q = currentQuest(g);
     if (!q) {
         g.objective = null;
@@ -247,6 +247,14 @@ function updateObjective(g) {
         } else {
             g.objective = q.target;
         }
+    } else if (q.kind === 'repair') {
+        g.questNpcId = 'wren';
+        const wm = LANDMARKS.find(l => l.kind === 'windmill');
+        g.objective = wm ? { x: wm.x, y: wm.y, label: 'Windmill' } : q.target;
+    } else if (q.kind === 'light') {
+        g.questNpcId = 'lighthouse';
+        const lh = LANDMARKS.find(l => l.kind === 'lighthouse');
+        g.objective = lh ? { x: lh.x, y: lh.y, label: 'Lighthouse' } : q.target;
     } else if (q.kind === 'collect-berry' && g.scenery) {
         const untaken = g.scenery.berries.find(b => !b.taken);
         g.objective = untaken ? { x: untaken.x, y: untaken.y, label: 'Sunberry' } : q.target;
@@ -470,14 +478,17 @@ export function updateGame(g, dt, input) {
             }
         }
         if (!nearNpc) {
-            if (q && q.id === 5) {
+            if (q && (q.kind === 'repair' || q.id === 5)) {
                 const wm = LANDMARKS.find(l => l.kind === 'windmill');
-                if (wm && Math.hypot(p.x - wm.x, p.y - wm.y) < 70) {
-                    g.prompt = 'E — Repair the Windmill';
+                const wren = g.npcs.find(n => n.id === 'wren');
+                const nearWm = wm && Math.hypot(p.x - wm.x, p.y - wm.y) < 70;
+                const nearWren = wren && Math.hypot(p.x - wren.x, p.y - wren.y) < 65;
+                if (nearWm || nearWren) {
+                    g.prompt = 'E — Repair the windmill';
                 }
-            } else if (q && q.id === 6) {
+            } else if (q && (q.kind === 'light' || q.id === 6)) {
                 const lh = LANDMARKS.find(l => l.kind === 'lighthouse');
-                if (lh && Math.hypot(p.x - lh.x, p.y - lh.y) < 80) {
+                if (lh && Math.hypot(p.x - lh.x, p.y - lh.y) < 110) {
                     g.prompt = 'E — Light the Great Lantern';
                 }
             } else if (p.vehicle !== 'foot') {

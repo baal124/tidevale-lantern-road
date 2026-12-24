@@ -102,8 +102,8 @@ export const QUESTS = [
     { id: 2, title: "Oil for the Market Lamps", desc: "Deliver oil to Sella at Market Square.", target: { x: 1700, y: 1060, label: "Sella" }, kind: 'talk', need: 1 },
     { id: 3, title: "Five Sunberries for the Festival", desc: "Collect 5 berries from Sunberry Farm.", target: { x: 2520, y: 980, label: "Farm" }, kind: 'collect-berry', need: 5 },
     { id: 4, title: "Three Wind Gears", desc: "Find 3 gears in the Highlands or Ruins.", target: { x: 600, y: 400, label: "Windmill" }, kind: 'collect-gear', need: 3 },
-    { id: 5, title: "Wake the Windmill", desc: "Take gears to Wren in the Highlands.", target: { x: 700, y: 520, label: "Wren" }, kind: 'talk', need: 1 },
-    { id: 6, title: "Light the Great Lantern", desc: "Light the lighthouse on the point.", target: { x: 2220, y: 1820, label: "Lighthouse" }, kind: 'talk', need: 1 }
+    { id: 5, title: "Wake the Windmill", desc: "Take gears to Wren in the Highlands.", target: { x: 700, y: 520, label: "Wren" }, kind: 'repair', need: 1 },
+    { id: 6, title: "Light the Great Lantern", desc: "Light the lighthouse on the point.", target: { x: 2220, y: 1820, label: "Lighthouse" }, kind: 'light', need: 1 }
 ];
 
 export function isWater(x, y) {
