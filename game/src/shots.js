@@ -19,6 +19,9 @@ export function applyShot(g, name) {
 
     if (name === 'title') {
         g.mode = 'title';
+        g.scenery = buildScenery(g.seed);
+        const tint = phaseTint(g.timeMin || 12 * 60);
+        g.lampGlow = tint.lampGlow;
         return true;
     }
 

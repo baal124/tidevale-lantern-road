@@ -87,18 +87,18 @@ export const STALLS = [
 ];
 
 export const NPCS = [
-    { id: 'bram', name: 'Bram', role: 'Harbor Master', x: 1560, y: 1880, colour: '#4a6fa5', hat: 'cap', lines: ["Welcome to Tidevale!", "The lighthouse needs oil.", "Check the harbor stores."] },
+    { id: 'bram', name: 'Bram', role: 'Harbor Master', x: 1660, y: 1860, colour: '#4a6fa5', hat: 'cap', lines: ["Welcome to Tidevale!", "The lighthouse needs oil.", "Check the harbor stores."] },
     { id: 'sella', name: 'Sella', role: 'Market Keeper', x: 1700, y: 1060, colour: '#a54a6f', hat: 'hood', lines: ["Fresh goods today!", "The road north is scenic.", "Watch for the crystals."] },
     { id: 'wren', name: 'Wren', role: 'Windmill Keeper', x: 700, y: 520, colour: '#6fa54a', hat: 'hat', lines: ["The wind is strong.", "I need some gears.", "Highlands are peaceful."] },
     { id: 'pella', name: 'Pella', role: 'Farmer', x: 2440, y: 1020, colour: '#a58a4a', hat: 'hat', lines: ["Harvest is soon.", "Sunberries are ripe.", "The east road is fast."] },
     { id: 'orin', name: 'Orin', role: 'Ruin Scholar', x: 2480, y: 500, colour: '#6f4aa5', hat: 'hood', lines: ["Ancient magic here.", "The crystals glow.", "Mind the ruins."] },
-    { id: 'mira', name: 'Mira', role: 'Fisher', x: 900, y: 1160, colour: '#4aa5a5', hat: 'cap', lines: ["Fish are biting.", "Nice day for a boat.", "Lake is deep here."] },
+    { id: 'mira', name: 'Mira', role: 'Fisher', x: 950, y: 1120, colour: '#4aa5a5', hat: 'cap', lines: ["Fish are biting.", "Nice day for a boat.", "Lake is deep here."] },
     { id: 'tomm', name: 'Tomm', role: 'Baker', x: 1480, y: 1200, colour: '#d2b48c', hat: 'cap', lines: ["Hot bread coming!", "Smell that yeast?", "Stay for a treat."] },
     { id: 'juno', name: 'Juno', role: 'Lamp Lighter', x: 2140, y: 1760, colour: '#ffd700', hat: 'hat', lines: ["Keeping it bright.", "Watch the beam.", "Night is coming."] }
 ];
 
 export const QUESTS = [
-    { id: 1, title: "The Lantern Oil", desc: "Talk to Bram at the harbor dock.", target: { x: 1560, y: 1880, label: "Bram" }, kind: 'talk', need: 1 },
+    { id: 1, title: "The Lantern Oil", desc: "Talk to Bram at the harbor dock.", target: { x: 1660, y: 1860, label: "Bram" }, kind: 'talk', need: 1 },
     { id: 2, title: "Oil for the Market Lamps", desc: "Deliver oil to Sella at Market Square.", target: { x: 1700, y: 1060, label: "Sella" }, kind: 'talk', need: 1 },
     { id: 3, title: "Five Sunberries for the Festival", desc: "Collect 5 berries from Sunberry Farm.", target: { x: 2520, y: 980, label: "Farm" }, kind: 'collect-berry', need: 5 },
     { id: 4, title: "Three Wind Gears", desc: "Find 3 gears in the Highlands or Ruins.", target: { x: 600, y: 400, label: "Windmill" }, kind: 'collect-gear', need: 3 },

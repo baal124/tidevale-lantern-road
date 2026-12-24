@@ -247,7 +247,8 @@ export function drawScene(ctx, g, cam) {
 
     // 4. Scenery & Buildings (Depth Sorted)
     const drawables = [];
-    g.scenery.trees.forEach(t => drawables.push({ y: t.y, draw: () => {
+    const trees = (g.scenery && g.scenery.trees) || [];
+    trees.forEach(t => drawables.push({ y: t.y, draw: () => {
         ctx.fillStyle = t.kind === 'pine' ? '#1a331a' : t.kind === 'willow' ? '#4a6a4a' : '#2d5d2d';
         ctx.beginPath(); ctx.moveTo(t.x, t.y); ctx.lineTo(t.x-20*t.s, t.y); ctx.lineTo(t.x, t.y-60*t.s); ctx.lineTo(t.x+20*t.s, t.y); ctx.fill();
         ctx.stroke();
@@ -294,7 +295,8 @@ export function drawScene(ctx, g, cam) {
         }
     }}));
 
-    NPCS.forEach(n => drawables.push({ y: n.y, draw: () => {
+    const npcs = g.npcs || [];
+    npcs.forEach(n => drawables.push({ y: n.y, draw: () => {
         drawCharacter(ctx, n.x, n.y, { colour: n.colour, hat: n.hat, lantern: false });
         ctx.fillStyle = '#000'; ctx.font = 'bold 14px sans-serif'; ctx.textAlign = 'center';
         ctx.fillText(n.name, n.x, n.y - 65);

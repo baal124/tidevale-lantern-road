@@ -19,8 +19,8 @@ export function createGame(seed = 7) {
         t: 0,
         mode: 'title', // title | play | map | pause | win
         player: {
-            x: 1560,
-            y: 1720,
+            x: 1620,
+            y: 1760,
             vx: 0,
             vy: 0,
             dir: 1,
